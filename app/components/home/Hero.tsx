@@ -336,22 +336,6 @@ export default function Hero() {
                             </section>
                         </>
                     )}
-
-                    {/* Feature badges */}
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-                            <span className="w-1.5 h-1.5 bg-green-400 rounded-full"></span>
-                            Free & instant
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-                            <span className="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
-                            Custom aliases
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-                            <span className="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
-                            No sign-up required
-                        </span>
-                    </div>
                 </form>
             </div>
         </div>

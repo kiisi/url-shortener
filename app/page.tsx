@@ -7,6 +7,7 @@ import Hero from "./components/home/Hero";
 import Footer from "./components/layouts/Footer";
 import Features from "./components/home/Features";
 import FAQs from "./components/home/Faqs";
+import FeatureShowcase from "./components/home/FeatureShowcase";
 
 
 export default function Home() {
@@ -20,6 +21,7 @@ export default function Home() {
         <div></div>
       </div>
       <Features />
+      <FeatureShowcase />
       <FAQs />
       <Footer />
     </>

@@ -9,6 +9,9 @@ import { cn } from "@/utils";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { LinkType } from "@/types/link";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
 
 export default function DashboardOverviewPage() {
   const { kpis, clickHistory } = mockDashboardData;
@@ -59,36 +62,58 @@ export default function DashboardOverviewPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-4">
-        <StatCard
-          title="Total Links"
-          value={dashboardOverviewData?.totalLinks?.toLocaleString()}
-          icon={LinkIcon}
-        // trend={kpis.totalLinksGrowth}
-        // trendDirection="up"
-        />
-        <StatCard
-          title="Total Clicks"
-          value={dashboardOverviewData?.totalClicks?.toLocaleString()}
-          icon={MousePointerClick}
-        // trend={kpis.totalClicksGrowth}
-        // trendDirection="up"
-        />
-        <StatCard
-          title="Active Links"
-          value={kpis.activeLinks.toLocaleString()}
-          icon={Activity}
-          // trend={kpis.activeLinksGrowth}
-          trendDirection="up"
-        />
-        <StatCard
-          title="Avg. Click Rate"
-          value={dashboardOverviewData?.avgClicksPerActiveLink}
-          icon={TrendingUp}
-        // trend={kpis.avgCtrGrowth}
-        // trendDirection="up"
-        />
-      </div>
+      <Swiper
+        slidesPerView={1.2}
+        spaceBetween={12}
+        breakpoints={{
+          480: { slidesPerView: 1.8, spaceBetween: 14 },
+          640: { slidesPerView: 2.4, spaceBetween: 16 },
+          1024: { slidesPerView: 3.2, spaceBetween: 16 },
+          1200: { slidesPerView: 4, spaceBetween: 16 },
+        }}
+        className="mb-4"
+      >
+        <SwiperSlide>
+          <StatCard
+            title="Total Links"
+            value={dashboardOverviewData?.totalLinks?.toLocaleString()}
+            icon={LinkIcon}
+          // trend={kpis.totalLinksGrowth}
+          // trendDirection="up"
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          <StatCard
+            title="Total Clicks"
+            value={dashboardOverviewData?.totalClicks?.toLocaleString()}
+            icon={MousePointerClick}
+          // trend={kpis.totalClicksGrowth}
+          // trendDirection="up"
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          <StatCard
+            title="Active Links"
+            value={dashboardOverviewData?.activeLinks?.toLocaleString()}
+            icon={Activity}
+            // trend={kpis.activeLinksGrowth}
+            trendDirection="up"
+          />
+        </SwiperSlide>
+        <SwiperSlide>
+          <StatCard
+            title="Avg. Clicks / Link"
+            value={dashboardOverviewData?.avgClicksPerActiveLink}
+            icon={TrendingUp}
+          // trend={kpis.avgCtrGrowth}
+          // trendDirection="up"
+          />
+        </SwiperSlide >
+
+      </Swiper>
+      {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-4">
+        
+      </div> */}
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-4">
         <div className="xl:col-span-2">
