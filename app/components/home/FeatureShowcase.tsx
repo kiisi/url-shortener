@@ -332,6 +332,7 @@ export default function FeatureShowcase() {
                     key={resetKey}
                     steps={STEPS}
                     value={index}
+                    size={56}
                     onValueChange={setIndex}
                     playing={playing}
                     onPlayingChange={setPlaying}
