@@ -5,14 +5,14 @@
 // To use real screenshots: add `image: '/features/analytics.png'` to a feature
 // (files in /public/features); it replaces the built-in mockup for that card.
 
-import { useReducedMotion } from 'motion/react'
+import { useInView, useReducedMotion } from 'motion/react'
 import Image from 'next/image'
 import { useEffect, useRef, useState, type ComponentType, type TouchEvent } from 'react'
 
 import { StepPlayer } from '@/components/ui/step-player'
 
 const DURATION = 2500 // ms each card stays active
-const CARD_GAP = 16 // px, matches gap-6
+const CARD_GAP = 24 // px, matches gap-6
 
 /* ---------- Preview mockups (used when no `image` is provided) ---------- */
 
@@ -238,18 +238,35 @@ const STEPS = FEATURES.map((f) => ({ label: f.title }))
 
 export default function FeatureShowcase() {
     const [index, setIndex] = useState<number>(0)
-    const [playing, setPlaying] = useState<boolean>(false)
+    // The visitor's own choice (pause button). Visibility is handled separately below.
+    const [userPaused, setUserPaused] = useState<boolean>(false)
+    const [tabVisible, setTabVisible] = useState<boolean>(true)
     const [step, setStep] = useState<number>(0) // px distance between card starts
+    const sectionRef = useRef<HTMLElement | null>(null)
     // Bumped after a swipe so StepPlayer remounts and its progress bar restarts at 0
     const [resetKey, setResetKey] = useState<number>(0)
     const cardRef = useRef<HTMLElement | null>(null)
     const touchX = useRef<number | null>(null)
     const reduced = useReducedMotion()
 
-    // Autoplay on mount unless the visitor prefers reduced motion
+    // True while at least 30% of the section is on screen
+    const inView = useInView(sectionRef, { amount: 0.3 })
+
+    // Reduced motion: never autoplay, the visitor can still press play
     useEffect(() => {
-        setPlaying(!reduced)
+        if (reduced) setUserPaused(true)
     }, [reduced])
+
+    // Also hold the timer while the browser tab is in the background
+    useEffect(() => {
+        const onVisibility = () => setTabVisible(!document.hidden)
+        onVisibility()
+        document.addEventListener('visibilitychange', onVisibility)
+        return () => document.removeEventListener('visibilitychange', onVisibility)
+    }, [])
+
+    // The player only runs when it is on screen, the tab is active and the visitor hasn't paused it
+    const playing = inView && tabVisible && !userPaused
 
     // Measure card width + gap so the track slides exactly one card at a time
     useEffect(() => {
@@ -277,7 +294,12 @@ export default function FeatureShowcase() {
     }
 
     return (
-        <section className="overflow-hidden bg-white py-20" aria-roledescription="carousel" aria-label="Features">
+        <section
+            ref={sectionRef}
+            className="overflow-hidden bg-white py-20"
+            aria-roledescription="carousel"
+            aria-label="Features"
+        >
             <div className="mx-auto max-w-6xl px-6">
                 <h2 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
                     Everything you need to manage links.
@@ -327,18 +349,21 @@ export default function FeatureShowcase() {
             </div>
 
             {/* Your StepPlayer, controlled so it drives the carousel */}
-            <div className="mt-8 flex flex-col items-center">
+            <div className="mt-8 flex flex-col items-center gap-3">
                 <StepPlayer
                     key={resetKey}
                     steps={STEPS}
                     value={index}
-                    size={56}
                     onValueChange={setIndex}
                     playing={playing}
-                    onPlayingChange={setPlaying}
+                    onPlayingChange={(next) => setUserPaused(!next)}
                     duration={DURATION}
+                    size={54}
                     seekable
                 />
+                <p className="text-sm text-slate-500" aria-live="polite">
+                    Step {index + 1} of {FEATURES.length}
+                </p>
             </div>
         </section>
     )
