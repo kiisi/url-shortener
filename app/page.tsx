@@ -6,7 +6,7 @@ import Footer from "./components/layouts/Footer";
 import Features from "./components/home/Features";
 import FAQs from "./components/home/Faqs";
 import FeatureShowcase from "./components/home/FeatureShowcase";
-import HeroShortener from "./components/home/HeroUrlShortener";
+import HeroShortener from "./components/home/HeroShortener";
 import RecentLinks from "./components/home/RecentLinks";
 
 

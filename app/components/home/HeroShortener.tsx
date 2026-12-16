@@ -195,7 +195,7 @@ export default function HeroShortener({ domain = 'shortminiurl.vercel.app', onSh
                 {/* Left: copy + form */}
                 <div>
                     <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#0E1116]/55">
-                        <span className="text-base leading-none text-[#3B5BFF]">/</span> Link shortener
+                        <span className="text-base leading-none text-[#3B5BFF]">/</span> MINIURL
                     </p>
                     <h1 className="mt-5 text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-[#0E1116] md:text-7xl">
                         Paste a long link.

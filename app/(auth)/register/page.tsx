@@ -56,10 +56,21 @@ export default function RegisterPage() {
         body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
-      console.log("Data", data);
-      toast.success(data.message);
+      const data: { message?: string; field?: string } | null =
+        await response.json().catch(() => null);
+
+      if (!response.ok) {
+        if (response.status === 409) {
+          toast.error(data?.message ?? "This email is already registered")
+        } else {
+          toast.error(data?.message ?? "Couldn't create your account. Please try again.");
+        }
+        return; // stay on the page
+      }
+
+      toast.success(data?.message ?? "Account created!");
       router.push("/home");
+      router.refresh();
     }
     catch (error) {
       console.log(error)
@@ -67,7 +78,6 @@ export default function RegisterPage() {
     finally {
       setIsLoading(false);
     }
-    // Simulate API call
     console.log("Register:", payload);
     setIsLoading(false);
   }

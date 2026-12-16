@@ -48,10 +48,17 @@ export default function LoginPage() {
         body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
-      console.log("Data", data);
-      toast.success(data.message);
+      const data: { message?: string } | null = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        // Stay on the page and show what went wrong
+        toast.error(data?.message ?? "Invalid email or password");
+        return;
+      }
+
+      toast.success(data?.message ?? "Welcome back!");
       router.push("/home");
+      router.refresh();
     }
     catch (error) {
       console.log(error)
@@ -59,7 +66,6 @@ export default function LoginPage() {
     finally {
       setIsLoading(false);
     }
-    // Simulate API call
     console.log("Register:", payload);
     setIsLoading(false);
   }
