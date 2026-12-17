@@ -294,77 +294,82 @@ export default function FeatureShowcase() {
     }
 
     return (
-        <section
-            ref={sectionRef}
-            className="overflow-hidden bg-white py-20"
-            aria-roledescription="carousel"
-            aria-label="Features"
-        >
-            <div className="mx-auto max-w-6xl px-6">
-                <h2 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-                    Everything you need to manage links.
-                </h2>
-                <p className="mt-4 max-w-xl text-lg text-slate-600">
-                    Shorten, brand, track and organize from one dashboard.
-                </p>
-            </div>
-
-            {/* Track */}
-            <div className="mt-12" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-                <div
-                    className="flex gap-6 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-                    style={{ transform: `translateX(${-index * step}px)` }}
+        <div className="auth-grid-bg">
+            <div style={{
+                background:
+                    "radial-gradient(ellipse at 20% 50%, rgba(57,100,254,0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(99,102,241,0.04) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(57,100,254,0.03) 0%, transparent 50%)",
+            }}>
+                <section
+                    ref={sectionRef}
+                    className="overflow-hidden py-20"
+                    aria-roledescription="carousel"
+                    aria-label="Features"
                 >
-                    {FEATURES.map(({ title, copy, bg, Preview, image }, i) => (
-                        <article
-                            key={title}
-                            ref={i === 0 ? cardRef : undefined}
-                            aria-hidden={i !== index}
-                            className={`relative flex h-[30rem] w-[85vw] shrink-0 flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br p-8 transition-opacity duration-700 md:w-[44rem] md:p-10 ${bg} ${i === index ? 'opacity-100' : 'opacity-60'
-                                }`}
-                        >
-                            <h3 className="text-2xl font-semibold text-slate-900 md:text-3xl">{title}</h3>
-                            <p className="mt-2 max-w-sm text-slate-700">{copy}</p>
-                            <div className="mt-auto flex justify-center pb-2">
-                                {image ? (
-                                    <Image
-                                        src={image}
-                                        alt={`${title} preview`}
-                                        width={640}
-                                        height={320}
-                                        className="rounded-2xl shadow-xl"
-                                    />
-                                ) : (
-                                    <div
-                                        className={`flex w-full justify-center transition-transform duration-700 ${i === index ? 'translate-y-0' : 'translate-y-4'
-                                            }`}
-                                    >
-                                        <Preview />
-                                    </div>
-                                )}
-                            </div>
-                        </article>
-                    ))}
-                </div>
-            </div>
+                    <div className="mx-auto max-w-6xl px-6">
+                        <h2 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+                            Everything you need to manage links.
+                        </h2>
+                        <p className="mt-4 max-w-xl text-lg text-slate-600">
+                            Shorten, brand, track and organize from one dashboard.
+                        </p>
+                    </div>
 
-            {/* Your StepPlayer, controlled so it drives the carousel */}
-            <div className="mt-8 flex flex-col items-center gap-3">
-                <StepPlayer
-                    key={resetKey}
-                    steps={STEPS}
-                    value={index}
-                    onValueChange={setIndex}
-                    playing={playing}
-                    onPlayingChange={(next) => setUserPaused(!next)}
-                    duration={DURATION}
-                    size={54}
-                    seekable
-                />
-                <p className="text-sm text-slate-500" aria-live="polite">
-                    Step {index + 1} of {FEATURES.length}
-                </p>
+                    {/* Track */}
+                    <div className="mt-12" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+                        <div
+                            className="flex gap-6 pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                            style={{ transform: `translateX(${-index * step}px)` }}
+                        >
+                            {FEATURES.map(({ title, copy, bg, Preview, image }, i) => (
+                                <article
+                                    key={title}
+                                    ref={i === 0 ? cardRef : undefined}
+                                    aria-hidden={i !== index}
+                                    className={`relative flex h-[30rem] w-[85vw] shrink-0 flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br p-8 transition-opacity duration-700 md:w-[44rem] md:p-10 ${bg} ${i === index ? 'opacity-100' : 'opacity-60'
+                                        }`}
+                                >
+                                    <h3 className="text-2xl font-semibold text-slate-900 md:text-3xl">{title}</h3>
+                                    <p className="mt-2 max-w-sm text-slate-700">{copy}</p>
+                                    <div className="mt-auto flex justify-center pb-2">
+                                        {image ? (
+                                            <Image
+                                                src={image}
+                                                alt={`${title} preview`}
+                                                width={640}
+                                                height={320}
+                                                className="rounded-2xl shadow-xl"
+                                            />
+                                        ) : (
+                                            <div
+                                                className={`flex w-full justify-center transition-transform duration-700 ${i === index ? 'translate-y-0' : 'translate-y-4'
+                                                    }`}
+                                            >
+                                                <Preview />
+                                            </div>
+                                        )}
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Your StepPlayer, controlled so it drives the carousel */}
+                    <div className="mt-8 flex flex-col items-center gap-3">
+                        <StepPlayer
+                            key={resetKey}
+                            steps={STEPS}
+                            value={index}
+                            onValueChange={setIndex}
+                            playing={playing}
+                            onPlayingChange={(next) => setUserPaused(!next)}
+                            duration={DURATION}
+                            size={54}
+                            seekable
+                        />
+                    </div>
+                </section>
             </div>
-        </section>
+        </div>
+
     )
 }

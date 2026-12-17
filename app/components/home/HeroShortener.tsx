@@ -99,9 +99,6 @@ function PreviewCard({ url, domain, slug }: { url: string; domain: string; slug:
                 </div>
             </div>
 
-            <p className="mt-5 break-all font-mono text-xs leading-relaxed text-[#0E1116]/40 line-clamp-2">
-                {url.trim() || 'https://your-site.com/blog/2026/a-very-long-article-title?utm_source=newsletter&utm_medium=email&ref=abc123'}
-            </p>
 
             <div className="my-5 flex items-center gap-3" aria-hidden="true">
                 <span className="h-px flex-1 border-t border-dashed border-[#0E1116]/20" />

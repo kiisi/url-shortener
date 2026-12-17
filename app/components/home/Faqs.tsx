@@ -40,8 +40,7 @@ export default function FAQs() {
                     className="text-center mb-12 md:mb-16"
                 >
                     {/* Badge — pill with blue left accent */}
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 border border-gray-200 mb-6">
-                        <span className="text-[14px]">❓</span>
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 border border-gray-200 mb-5">
                         <span className="text-[13px] leading-[100%] font-semibold text-gray-600 tracking-wide">FAQs</span>
                     </div>
                     <h2 className="text-[28px] md:text-[42px] font-black text-gray-900 tracking-tight leading-[1.15]">
