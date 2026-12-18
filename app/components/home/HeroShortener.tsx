@@ -236,8 +236,8 @@ export default function HeroShortener({ domain = 'shortminiurl.vercel.app' }: { 
                                     transition={fade}
                                     className="overflow-hidden rounded-2xl border border-[#0E1116]/15 bg-white shadow-[0_24px_48px_-28px_rgba(14,17,22,0.35)]"
                                 >
-                                    <div className="px-5 pb-4 pt-4 focus-within:bg-[#3B5BFF]/[0.03]">
-                                        <label htmlFor="long-url" className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0E1116]/50">
+                                    <div className="px-3 sm:px-5 py-3 sm:py-4 focus-within:bg-[#3B5BFF]/[0.03]">
+                                        <label htmlFor="url" className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0E1116]/50">
                                             Destination
                                         </label>
                                         <input
@@ -253,11 +253,11 @@ export default function HeroShortener({ domain = 'shortminiurl.vercel.app' }: { 
                                             placeholder="Paste your long URL"
                                             aria-invalid={error ? true : undefined}
                                             aria-describedby={error ? 'hero-error' : undefined}
-                                            className="mt-1.5 block w-full bg-transparent text-lg text-[#0E1116] outline-none placeholder:text-[#0E1116]/30"
+                                            className="mt-1.5 block flex-1 w-full bg-transparent text-lg text-[#0E1116] outline-none placeholder:text-[#0E1116]/30"
                                         />
                                     </div>
 
-                                    <div className="border-t border-[#0E1116]/10 px-5 pb-4 pt-4 focus-within:bg-[#3B5BFF]/[0.03]">
+                                    <div className="border-t border-[#0E1116]/10 px-3 sm:px-5 py-3 sm:py-4 focus-within:bg-[#3B5BFF]/[0.03]">
                                         <label htmlFor="alias" className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0E1116]/50">
                                             Short link <span className="normal-case tracking-normal text-[#0E1116]/35">· alias optional</span>
                                         </label>
@@ -273,7 +273,7 @@ export default function HeroShortener({ domain = 'shortminiurl.vercel.app' }: { 
                                                 onChange={formik.handleChange}
                                                 onBlur={formik.handleBlur}
                                                 placeholder="your-alias"
-                                                className="min-w-0 flex-1 bg-transparent text-[#3B5BFF] outline-none placeholder:text-[#0E1116]/25"
+                                                className="min-w-0 flex-1 w-full bg-transparent text-[#3B5BFF] outline-none placeholder:text-[#0E1116]/25"
                                             />
                                         </div>
                                     </div>
@@ -281,7 +281,7 @@ export default function HeroShortener({ domain = 'shortminiurl.vercel.app' }: { 
                                     <button
                                         type="submit"
                                         disabled={status === 'loading'}
-                                        className="group flex w-full items-center justify-between bg-[#0E1116] px-5 py-4 text-left font-medium text-white transition-colors hover:bg-[#1b212b] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#3B5BFF] disabled:opacity-70 cursor-pointer"
+                                        className="group flex w-full items-center justify-between bg-[#0E1116] px-3 sm:px-5 py-4 text-left font-medium text-white transition-colors hover:bg-[#1b212b] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#3B5BFF] disabled:opacity-70 cursor-pointer"
                                     >
                                         <span>{status === 'loading' ? 'Shortening…' : 'Shorten link'}</span>
                                         <span className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">
