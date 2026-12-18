@@ -12,7 +12,7 @@ export interface RecentLink {
 }
 
 const KEY = 'miniurl:recent-links'
-const MAX = 8
+const MAX = 5
 const EMPTY: RecentLink[] = []
 const HTTP = /^https?:\/\//i
 

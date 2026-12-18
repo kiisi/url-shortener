@@ -125,7 +125,7 @@ function Row({ link, now, copied, reduced, onCopy }: RowProps) {
     )
 }
 
-/* ---------- main component ---------- */
+/* ---------- Main component ---------- */
 
 export default function RecentLinks() {
     const links = useRecentLinks()
@@ -139,10 +139,6 @@ export default function RecentLinks() {
         const id = window.setInterval(() => setNow(Date.now()), 30000)
         return () => window.clearInterval(id)
     }, [])
-
-    useEffect(() => {
-        setNow(Date.now())
-    }, [links])
 
     useEffect(
         () => () => {
@@ -162,6 +158,8 @@ export default function RecentLinks() {
         }
     }
 
+    if (links.length === 0) return null;
+
     return (
         <section className="bg-[#F7F6F2] px-6 pb-24" aria-labelledby="recent-links-heading">
             <div className="mx-auto max-w-6xl border-t border-[#0E1116]/10 pt-10">
@@ -172,33 +170,21 @@ export default function RecentLinks() {
                         </h2>
                         <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#0E1116]/45">Saved on this device</p>
                     </div>
-                    {links.length > 0 && (
-                        <button
-                            type="button"
-                            onClick={clearRecentLinks}
-                            className="rounded-full px-3 py-1.5 text-sm font-medium text-[#0E1116]/60 transition-colors hover:bg-[#0E1116]/5 hover:text-[#0E1116] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B5BFF]"
-                        >
-                            Clear all
-                        </button>
-                    )}
+                    <button
+                        type="button"
+                        onClick={clearRecentLinks}
+                        className="rounded-full px-3 py-1.5 text-sm font-medium text-[#0E1116]/60 transition-colors hover:bg-[#0E1116]/5 hover:text-[#0E1116] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B5BFF]"
+                    >
+                        Clear all
+                    </button>
                 </div>
-
-                {links.length === 0 ? (
-                    <div className="mt-6 rounded-2xl border border-dashed border-[#0E1116]/20 px-6 py-12 text-center">
-                        <p className="font-mono text-sm text-[#0E1116]/60">
-                            <span className="text-[#3B5BFF]">/</span> Nothing here yet
-                        </p>
-                        <p className="mt-2 text-sm text-[#0E1116]/50">Links you shorten above will show up in this list.</p>
-                    </div>
-                ) : (
-                    <ul className="mt-6 divide-y divide-[#0E1116]/10 overflow-hidden rounded-2xl border border-[#0E1116]/10 bg-white">
-                        <AnimatePresence initial={false}>
-                            {links.map((link) => (
-                                <Row key={link.id} link={link} now={now} copied={copiedId === link.id} reduced={reduced} onCopy={handleCopy} />
-                            ))}
-                        </AnimatePresence>
-                    </ul>
-                )}
+                <ul className="mt-6 divide-y divide-[#0E1116]/10 overflow-hidden rounded-2xl border border-[#0E1116]/10 bg-white">
+                    <AnimatePresence initial={false}>
+                        {links.map((link) => (
+                            <Row key={link.id} link={link} now={now} copied={copiedId === link.id} reduced={reduced} onCopy={handleCopy} />
+                        ))}
+                    </AnimatePresence>
+                </ul>
             </div>
         </section>
     )

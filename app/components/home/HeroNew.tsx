@@ -14,12 +14,12 @@ export default function Hero() {
     return (
         <div className={cn("w-full max-w-[1200px] mx-auto pt-[120px] pb-[120px] px-6", geistSans.className)}>
             <div>
-                <p className="text-center text-primary font-medium mb-4">
+                <p className="text-center text-[14px] lg:text-[16px] text-primary font-medium mb-4">
                     Link shortening & sharing for everyone
                 </p>
                 <h1
                     className={cn(
-                        "max-w-max text-[42px] lg:text-[72px] font-normal mb-6 leading-[120%] mx-auto text-center tracking-tight text-[#1b1718]",
+                        "max-w-max text-[36px] sm:text-[42px] md:text-[62px] lg:text-[72px] font-normal mb-6 leading-[120%] mx-auto text-center tracking-tight text-[#1b1718]",
                         geistSans.className,
                     )}
                 >
@@ -34,6 +34,7 @@ export default function Hero() {
                 </p>
                 <div className="w-full mx-auto max-w-[280px]">
                     <ButtonRadial
+                        className="rounded-full"
                     >
                         Get Started
                     </ButtonRadial>

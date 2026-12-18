@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import { cn } from "@/utils";
 import { ButtonHTMLAttributes } from "react";
 
 type ButtonRadialProps = ButtonHTMLAttributes<HTMLButtonElement>;
@@ -12,8 +12,8 @@ export default function ButtonRadial({
     return (
         <button
             type={type}
-            className={clsx(
-                "group relative isolate mt-5 w-full cursor-pointer overflow-hidden rounded-2xl bg-[#3964FE] px-8 py-3.5 font-medium text-white transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-80",
+            className={cn(
+                "group relative isolate mt-5 w-full cursor-pointer overflow-hidden rounded-xl bg-[#3964FE] px-8 py-3.5 font-medium text-white transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-80",
                 className
             )}
             {...props}
