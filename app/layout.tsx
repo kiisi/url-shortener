@@ -11,6 +11,10 @@ export const metadata: Metadata = {
 };
 
 import QueryProvider from "./components/QueryProvider";
+import { Geist } from "next/font/google";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
 
 export default function RootLayout({
   children,
@@ -20,7 +24,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(plusJakartaSans.className, "h-full antialiased")}
+      className={cn(plusJakartaSans.className, "h-full antialiased", "font-sans", geist.variable)}
     >
       <body className="min-h-full flex flex-col">
         <QueryProvider>{children}</QueryProvider>

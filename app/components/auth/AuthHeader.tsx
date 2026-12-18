@@ -12,25 +12,18 @@ interface AuthHeaderProps {
 export function AuthHeader({ title, description }: AuthHeaderProps) {
   return (
     <div className="mb-8 text-center">
-      {/* Logo */}
-      <Logo />
+      {/* <Logo /> */}
 
-      <motion.h1
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1, duration: 0.4 }}
+      <h1
         className="text-2xl font-bold tracking-tight text-heading"
       >
         {title}
-      </motion.h1>
-      <motion.p
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.15, duration: 0.4 }}
-        className="mt-2 text-sm text-paragraph"
+      </h1>
+      <p
+        className="mt-2 text-md text-paragraph"
       >
         {description}
-      </motion.p>
+      </p>
     </div>
   );
 }
