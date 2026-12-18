@@ -35,7 +35,7 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
             aria-invalid={!!error}
             aria-describedby={error ? `${inputId}-error` : undefined}
             className={cn(
-              "w-full rounded-xl border bg-surface px-4 py-2.5 text-sm text-heading placeholder:text-paragraph/40 transition-all duration-200",
+              "w-full rounded-md border px-4 py-2.5 text-sm text-heading placeholder:text-paragraph/40 transition-all duration-200",
               "focus:outline-none focus:border-primary",
               "disabled:cursor-not-allowed disabled:opacity-50",
               Icon && "pl-10",
