@@ -84,13 +84,20 @@ const subscribe = (callback: () => void): (() => void) => {
 
 export function addRecentLink(link: { short: string; url: string }): void {
     const current = getSnapshot()
+
+    // Check whether the shortened URL already exists
+    const exists = current.some((l) => l.short === link.short)
+
+    // If it exists, do nothing
+    if (exists) return
+
     const entry: RecentLink = {
         id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
         short: link.short,
         url: link.url,
         createdAt: Date.now(),
     }
-    commit([entry, ...current.filter((l) => l.short !== link.short)].slice(0, MAX))
+    commit([entry, ...current].slice(0, MAX))
 }
 
 export function removeRecentLink(id: string): void {
