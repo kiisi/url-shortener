@@ -11,6 +11,8 @@ import Image from "next/image";
 
 export default function Hero() {
 
+    const router = useRouter()
+
     return (
         <div className={cn("w-full max-w-[1200px] mx-auto pt-[120px] pb-[120px] px-6", geistSans.className)}>
             <div>
@@ -35,6 +37,12 @@ export default function Hero() {
                 <div className="w-full mx-auto max-w-[280px]">
                     <ButtonRadial
                         className="rounded-full"
+                        onClick={() => {
+                            document.getElementById("url-shortener")?.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start",
+                            })
+                        }}
                     >
                         Get Started
                     </ButtonRadial>

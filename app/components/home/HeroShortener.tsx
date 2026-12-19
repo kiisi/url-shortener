@@ -207,7 +207,7 @@ export default function HeroShortener({ domain = 'shortminiurl.vercel.app' }: { 
     const fade = reduced ? { duration: 0 } : { duration: 0.28, ease: [0.32, 0.72, 0, 1] as const }
 
     return (
-        <section className="relative overflow-hidden bg-[#F7F6F2] px-6 pb-24 pt-16 md:pt-24">
+        <section id="url-shortener" className="relative overflow-hidden bg-[#F7F6F2] px-6 py-16 md:py-24">
             <div className="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
                 {/* Left: copy + form */}
                 <div>
@@ -259,7 +259,7 @@ export default function HeroShortener({ domain = 'shortminiurl.vercel.app' }: { 
 
                                     <div className="border-t border-[#0E1116]/10 px-3 sm:px-5 py-3 sm:py-4 focus-within:bg-[#3B5BFF]/[0.03]">
                                         <label htmlFor="alias" className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0E1116]/50">
-                                            Short link <span className="normal-case tracking-normal text-[#0E1116]/35">· alias optional</span>
+                                            Alias <span className="normal-case tracking-normal text-[#0E1116]/35">· optional</span>
                                         </label>
                                         <div className="mt-1.5 flex items-baseline font-mono text-base">
                                             <span className="shrink-0 text-[#0E1116]/40">{domain}/</span>
