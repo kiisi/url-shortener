@@ -19,6 +19,7 @@ import { registerSchema, type RegisterFormData } from "@/validation/auth";
 import { cn } from "@/utils";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { signInWithGitHub, signInWithGoogle } from "../login/action";
 
 export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -59,6 +60,8 @@ export default function RegisterPage() {
       const data: { message?: string; field?: string } | null =
         await response.json().catch(() => null);
 
+      console.log(data);
+
       if (!response.ok) {
         if (response.status === 409) {
           toast.error(data?.message ?? "This email is already registered")
@@ -89,7 +92,11 @@ export default function RegisterPage() {
         description="Start shortening links in seconds"
       />
 
-      <SocialLoginButtons isLoading={isLoading} />
+      <SocialLoginButtons
+        signInWithGoogle={signInWithGoogle}
+        signInWithGitHub={signInWithGitHub}
+        isLoading={isLoading}
+      />
 
       <FormDivider />
 
@@ -99,7 +106,7 @@ export default function RegisterPage() {
           type="text"
           placeholder="John"
           icon={User}
-          autoComplete="name"
+          autoComplete="firstName"
           error={errors.firstName?.message}
           {...register("firstName")}
         />

@@ -52,6 +52,11 @@ export type Link = Prisma.LinkModel
  */
 export type LinkClick = Prisma.LinkClickModel
 /**
+ * Model Account
+ * 
+ */
+export type Account = Prisma.AccountModel
+/**
  * Model User
  * 
  */

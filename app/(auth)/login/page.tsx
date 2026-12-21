@@ -18,6 +18,7 @@ import {
 import { loginSchema, type LoginFormData } from "@/validation/auth";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { signInWithGitHub, signInWithGoogle } from "./action";
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -77,7 +78,11 @@ export default function LoginPage() {
         description="Sign in to your MiniURL account"
       />
 
-      <SocialLoginButtons isLoading={isLoading} />
+      <SocialLoginButtons
+        signInWithGoogle={signInWithGoogle}
+        signInWithGitHub={signInWithGitHub}
+        isLoading={isLoading}
+      />
 
       <FormDivider />
 

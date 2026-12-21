@@ -4,6 +4,8 @@ import { cn } from "@/utils";
 
 interface SocialLoginButtonsProps {
   isLoading?: boolean;
+  signInWithGoogle: () => void;
+  signInWithGitHub: () => void;
 }
 
 function GoogleIcon() {
@@ -44,16 +46,17 @@ export function GithubIcon() {
   );
 }
 
-export function SocialLoginButtons({ isLoading }: SocialLoginButtonsProps) {
+export function SocialLoginButtons({ isLoading, signInWithGoogle, signInWithGitHub }: SocialLoginButtonsProps) {
   return (
     <div className="grid grid-cols-2 gap-2">
       <button
         type="button"
         disabled={isLoading}
+        onClick={signInWithGoogle}
         className={cn(
           "inline-flex items-center justify-center gap-2.5 rounded-md border border-border bg-white px-4 py-2.5 text-sm font-medium text-heading transition-all duration-200",
           "hover:bg-surface hover:border-paragraph/30",
-          "focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-1",
+          "focus:outline-primary",
           "active:scale-[0.98]",
           "disabled:cursor-not-allowed disabled:opacity-50"
         )}
@@ -65,10 +68,11 @@ export function SocialLoginButtons({ isLoading }: SocialLoginButtonsProps) {
       <button
         type="button"
         disabled={isLoading}
+        onClick={signInWithGitHub}
         className={cn(
           "inline-flex items-center justify-center gap-2.5 rounded-md border border-border bg-white px-4 py-2.5 text-sm font-medium text-heading transition-all duration-200",
           "hover:bg-surface hover:border-paragraph/30",
-          "focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-1",
+          "focus:outline-primary",
           "active:scale-[0.98]",
           "disabled:cursor-not-allowed disabled:opacity-50"
         )}
