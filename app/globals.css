@@ -66,6 +66,10 @@
   --color-danger-light: var(--danger-light);
 }
 
+button {
+  cursor: pointer;
+}
+
 /* Keyframe animations */
 @keyframes fade-in {
   from {

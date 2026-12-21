@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Link: 'Link',
   LinkClick: 'LinkClick',
+  Account: 'Account',
   User: 'User'
 } as const
 
@@ -93,11 +94,29 @@ export const LinkClickScalarFieldEnum = {
   clickedAt: 'clickedAt',
   browser: 'browser',
   os: 'os',
-  referer: 'referer',
+  referrer: 'referrer',
   ip: 'ip'
 } as const
 
 export type LinkClickScalarFieldEnum = (typeof LinkClickScalarFieldEnum)[keyof typeof LinkClickScalarFieldEnum]
+
+
+export const AccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  refresh_token: 'refresh_token',
+  access_token: 'access_token',
+  expires_at: 'expires_at',
+  token_type: 'token_type',
+  scope: 'scope',
+  id_token: 'id_token',
+  session_state: 'session_state'
+} as const
+
+export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -105,8 +124,10 @@ export const UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   emailVerified: 'emailVerified',
+  name: 'name',
   firstName: 'firstName',
   lastName: 'lastName',
+  image: 'image',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

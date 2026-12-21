@@ -14,7 +14,6 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 export default function DashboardOverviewPage() {
-  const { kpis, clickHistory } = mockDashboardData;
 
   const { data } = useQuery({
     queryKey: ["dashboard"],

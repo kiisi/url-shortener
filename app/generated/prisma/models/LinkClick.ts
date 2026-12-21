@@ -30,7 +30,7 @@ export type LinkClickMinAggregateOutputType = {
   clickedAt: Date | null
   browser: string | null
   os: string | null
-  referer: string | null
+  referrer: string | null
   ip: string | null
 }
 
@@ -40,7 +40,7 @@ export type LinkClickMaxAggregateOutputType = {
   clickedAt: Date | null
   browser: string | null
   os: string | null
-  referer: string | null
+  referrer: string | null
   ip: string | null
 }
 
@@ -50,7 +50,7 @@ export type LinkClickCountAggregateOutputType = {
   clickedAt: number
   browser: number
   os: number
-  referer: number
+  referrer: number
   ip: number
   _all: number
 }
@@ -62,7 +62,7 @@ export type LinkClickMinAggregateInputType = {
   clickedAt?: true
   browser?: true
   os?: true
-  referer?: true
+  referrer?: true
   ip?: true
 }
 
@@ -72,7 +72,7 @@ export type LinkClickMaxAggregateInputType = {
   clickedAt?: true
   browser?: true
   os?: true
-  referer?: true
+  referrer?: true
   ip?: true
 }
 
@@ -82,7 +82,7 @@ export type LinkClickCountAggregateInputType = {
   clickedAt?: true
   browser?: true
   os?: true
-  referer?: true
+  referrer?: true
   ip?: true
   _all?: true
 }
@@ -165,7 +165,7 @@ export type LinkClickGroupByOutputType = {
   clickedAt: Date
   browser: string | null
   os: string | null
-  referer: string | null
+  referrer: string | null
   ip: string | null
   _count: LinkClickCountAggregateOutputType | null
   _min: LinkClickMinAggregateOutputType | null
@@ -196,7 +196,7 @@ export type LinkClickWhereInput = {
   clickedAt?: Prisma.DateTimeFilter<"LinkClick"> | Date | string
   browser?: Prisma.StringNullableFilter<"LinkClick"> | string | null
   os?: Prisma.StringNullableFilter<"LinkClick"> | string | null
-  referer?: Prisma.StringNullableFilter<"LinkClick"> | string | null
+  referrer?: Prisma.StringNullableFilter<"LinkClick"> | string | null
   ip?: Prisma.StringNullableFilter<"LinkClick"> | string | null
   link?: Prisma.XOR<Prisma.LinkScalarRelationFilter, Prisma.LinkWhereInput>
 }
@@ -207,7 +207,7 @@ export type LinkClickOrderByWithRelationInput = {
   clickedAt?: Prisma.SortOrder
   browser?: Prisma.SortOrderInput | Prisma.SortOrder
   os?: Prisma.SortOrderInput | Prisma.SortOrder
-  referer?: Prisma.SortOrderInput | Prisma.SortOrder
+  referrer?: Prisma.SortOrderInput | Prisma.SortOrder
   ip?: Prisma.SortOrderInput | Prisma.SortOrder
   link?: Prisma.LinkOrderByWithRelationInput
 }
@@ -221,7 +221,7 @@ export type LinkClickWhereUniqueInput = Prisma.AtLeast<{
   clickedAt?: Prisma.DateTimeFilter<"LinkClick"> | Date | string
   browser?: Prisma.StringNullableFilter<"LinkClick"> | string | null
   os?: Prisma.StringNullableFilter<"LinkClick"> | string | null
-  referer?: Prisma.StringNullableFilter<"LinkClick"> | string | null
+  referrer?: Prisma.StringNullableFilter<"LinkClick"> | string | null
   ip?: Prisma.StringNullableFilter<"LinkClick"> | string | null
   link?: Prisma.XOR<Prisma.LinkScalarRelationFilter, Prisma.LinkWhereInput>
 }, "id">
@@ -232,7 +232,7 @@ export type LinkClickOrderByWithAggregationInput = {
   clickedAt?: Prisma.SortOrder
   browser?: Prisma.SortOrderInput | Prisma.SortOrder
   os?: Prisma.SortOrderInput | Prisma.SortOrder
-  referer?: Prisma.SortOrderInput | Prisma.SortOrder
+  referrer?: Prisma.SortOrderInput | Prisma.SortOrder
   ip?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.LinkClickCountOrderByAggregateInput
   _max?: Prisma.LinkClickMaxOrderByAggregateInput
@@ -248,7 +248,7 @@ export type LinkClickScalarWhereWithAggregatesInput = {
   clickedAt?: Prisma.DateTimeWithAggregatesFilter<"LinkClick"> | Date | string
   browser?: Prisma.StringNullableWithAggregatesFilter<"LinkClick"> | string | null
   os?: Prisma.StringNullableWithAggregatesFilter<"LinkClick"> | string | null
-  referer?: Prisma.StringNullableWithAggregatesFilter<"LinkClick"> | string | null
+  referrer?: Prisma.StringNullableWithAggregatesFilter<"LinkClick"> | string | null
   ip?: Prisma.StringNullableWithAggregatesFilter<"LinkClick"> | string | null
 }
 
@@ -257,7 +257,7 @@ export type LinkClickCreateInput = {
   clickedAt?: Date | string
   browser?: string | null
   os?: string | null
-  referer?: string | null
+  referrer?: string | null
   ip?: string | null
   link: Prisma.LinkCreateNestedOneWithoutClicksInput
 }
@@ -268,7 +268,7 @@ export type LinkClickUncheckedCreateInput = {
   clickedAt?: Date | string
   browser?: string | null
   os?: string | null
-  referer?: string | null
+  referrer?: string | null
   ip?: string | null
 }
 
@@ -277,7 +277,7 @@ export type LinkClickUpdateInput = {
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   os?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  referer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.LinkUpdateOneRequiredWithoutClicksNestedInput
 }
@@ -288,7 +288,7 @@ export type LinkClickUncheckedUpdateInput = {
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   os?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  referer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -298,7 +298,7 @@ export type LinkClickCreateManyInput = {
   clickedAt?: Date | string
   browser?: string | null
   os?: string | null
-  referer?: string | null
+  referrer?: string | null
   ip?: string | null
 }
 
@@ -307,7 +307,7 @@ export type LinkClickUpdateManyMutationInput = {
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   os?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  referer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -317,7 +317,7 @@ export type LinkClickUncheckedUpdateManyInput = {
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   os?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  referer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -337,7 +337,7 @@ export type LinkClickCountOrderByAggregateInput = {
   clickedAt?: Prisma.SortOrder
   browser?: Prisma.SortOrder
   os?: Prisma.SortOrder
-  referer?: Prisma.SortOrder
+  referrer?: Prisma.SortOrder
   ip?: Prisma.SortOrder
 }
 
@@ -347,7 +347,7 @@ export type LinkClickMaxOrderByAggregateInput = {
   clickedAt?: Prisma.SortOrder
   browser?: Prisma.SortOrder
   os?: Prisma.SortOrder
-  referer?: Prisma.SortOrder
+  referrer?: Prisma.SortOrder
   ip?: Prisma.SortOrder
 }
 
@@ -357,7 +357,7 @@ export type LinkClickMinOrderByAggregateInput = {
   clickedAt?: Prisma.SortOrder
   browser?: Prisma.SortOrder
   os?: Prisma.SortOrder
-  referer?: Prisma.SortOrder
+  referrer?: Prisma.SortOrder
   ip?: Prisma.SortOrder
 }
 
@@ -408,7 +408,7 @@ export type LinkClickCreateWithoutLinkInput = {
   clickedAt?: Date | string
   browser?: string | null
   os?: string | null
-  referer?: string | null
+  referrer?: string | null
   ip?: string | null
 }
 
@@ -417,7 +417,7 @@ export type LinkClickUncheckedCreateWithoutLinkInput = {
   clickedAt?: Date | string
   browser?: string | null
   os?: string | null
-  referer?: string | null
+  referrer?: string | null
   ip?: string | null
 }
 
@@ -456,7 +456,7 @@ export type LinkClickScalarWhereInput = {
   clickedAt?: Prisma.DateTimeFilter<"LinkClick"> | Date | string
   browser?: Prisma.StringNullableFilter<"LinkClick"> | string | null
   os?: Prisma.StringNullableFilter<"LinkClick"> | string | null
-  referer?: Prisma.StringNullableFilter<"LinkClick"> | string | null
+  referrer?: Prisma.StringNullableFilter<"LinkClick"> | string | null
   ip?: Prisma.StringNullableFilter<"LinkClick"> | string | null
 }
 
@@ -465,7 +465,7 @@ export type LinkClickCreateManyLinkInput = {
   clickedAt?: Date | string
   browser?: string | null
   os?: string | null
-  referer?: string | null
+  referrer?: string | null
   ip?: string | null
 }
 
@@ -474,7 +474,7 @@ export type LinkClickUpdateWithoutLinkInput = {
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   os?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  referer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -483,7 +483,7 @@ export type LinkClickUncheckedUpdateWithoutLinkInput = {
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   os?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  referer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -492,7 +492,7 @@ export type LinkClickUncheckedUpdateManyWithoutLinkInput = {
   clickedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   browser?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   os?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  referer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referrer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -504,7 +504,7 @@ export type LinkClickSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   clickedAt?: boolean
   browser?: boolean
   os?: boolean
-  referer?: boolean
+  referrer?: boolean
   ip?: boolean
   link?: boolean | Prisma.LinkDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["linkClick"]>
@@ -515,7 +515,7 @@ export type LinkClickSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   clickedAt?: boolean
   browser?: boolean
   os?: boolean
-  referer?: boolean
+  referrer?: boolean
   ip?: boolean
   link?: boolean | Prisma.LinkDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["linkClick"]>
@@ -526,7 +526,7 @@ export type LinkClickSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   clickedAt?: boolean
   browser?: boolean
   os?: boolean
-  referer?: boolean
+  referrer?: boolean
   ip?: boolean
   link?: boolean | Prisma.LinkDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["linkClick"]>
@@ -537,11 +537,11 @@ export type LinkClickSelectScalar = {
   clickedAt?: boolean
   browser?: boolean
   os?: boolean
-  referer?: boolean
+  referrer?: boolean
   ip?: boolean
 }
 
-export type LinkClickOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "linkId" | "clickedAt" | "browser" | "os" | "referer" | "ip", ExtArgs["result"]["linkClick"]>
+export type LinkClickOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "linkId" | "clickedAt" | "browser" | "os" | "referrer" | "ip", ExtArgs["result"]["linkClick"]>
 export type LinkClickInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   link?: boolean | Prisma.LinkDefaultArgs<ExtArgs>
 }
@@ -563,7 +563,7 @@ export type $LinkClickPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     clickedAt: Date
     browser: string | null
     os: string | null
-    referer: string | null
+    referrer: string | null
     ip: string | null
   }, ExtArgs["result"]["linkClick"]>
   composites: {}
@@ -994,7 +994,7 @@ export interface LinkClickFieldRefs {
   readonly clickedAt: Prisma.FieldRef<"LinkClick", 'DateTime'>
   readonly browser: Prisma.FieldRef<"LinkClick", 'String'>
   readonly os: Prisma.FieldRef<"LinkClick", 'String'>
-  readonly referer: Prisma.FieldRef<"LinkClick", 'String'>
+  readonly referrer: Prisma.FieldRef<"LinkClick", 'String'>
   readonly ip: Prisma.FieldRef<"LinkClick", 'String'>
 }
     
