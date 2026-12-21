@@ -246,30 +246,6 @@ export function Sidebar({
               </Link>
             );
           })}
-        </nav>
-
-        {/* Bottom Actions */}
-        <div className="p-4 border-t border-border space-y-1">
-          <Link
-            href="/settings"
-            className={cn(
-              "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group text-paragraph hover:bg-surface hover:text-heading",
-              isActive("/settings") && "bg-primary/10 text-primary"
-            )}
-          >
-            <Settings
-              size={18}
-              className={cn(
-                "shrink-0",
-                isActive("/settings")
-                  ? "text-primary"
-                  : "text-paragraph/60 group-hover:text-heading"
-              )}
-            />
-
-            {!collapsed && <span>Settings</span>}
-          </Link>
-
           <button
             type="button"
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group text-paragraph hover:bg-danger/10 hover:text-danger"
@@ -281,10 +257,13 @@ export function Sidebar({
 
             {!collapsed && <span>Logout</span>}
           </button>
+        </nav>
 
+        {/* Bottom Actions */}
+        <div>
           {/* User Profile Summary */}
           {!collapsed && (
-            <div className="mt-4 pt-4 border-t border-border">
+            <div className="mt-4 p-4 border-t border-border">
               {profile}
             </div>
           )}
