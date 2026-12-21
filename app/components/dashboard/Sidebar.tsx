@@ -103,7 +103,7 @@ export function Sidebar({
           aria-label="Mobile navigation"
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "absolute left-0 top-0 flex h-dvh w-[280px] max-w-[calc(100vw-64px)] flex-col",
+            "absolute left-0 top-0 flex h-dvh w-[250px] max-w-[calc(100vw-64px)] flex-col",
             "border-r border-zinc-100 bg-white shadow-2xl",
             "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             mobileOpen ? "translate-x-0" : "-translate-x-full"
