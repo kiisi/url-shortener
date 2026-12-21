@@ -43,7 +43,7 @@ export async function DELETE(
         const link = await prisma.link.findFirst({
             where: {
                 id,
-                userId: user?.userId,
+                userId: user?.id,
             },
         });
 
