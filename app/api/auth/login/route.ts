@@ -43,7 +43,7 @@ export async function POST(req: Request) {
 
         const passwordMatches = await bcrypt.compare(
             password,
-            user.password
+            user.password ?? ''
         );
 
         if (!passwordMatches) {
