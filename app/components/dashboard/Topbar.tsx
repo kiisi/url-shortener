@@ -2,18 +2,23 @@
 
 import { Search, Bell, Plus, Menu } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/utils";
-import Link from "next/link";
 import { CreateLinkModal } from "./CreateLinkModal";
 
-export function Topbar() {
+export function Topbar({
+  mobileOpen,
+  setMobileOpen
+}: {
+  mobileOpen:
+  boolean,
+  setMobileOpen: (open: boolean) => void
+}) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <>
       <header className="h-16 border-b border-border bg-white flex items-center justify-between px-4 lg:px-8 sticky top-0 z-10">
         <div className="flex items-center gap-4">
-          <button className="md:hidden text-paragraph hover:text-heading p-2 -ml-2 rounded-lg hover:bg-surface">
+          <button onClick={() => setMobileOpen(true)} className="md:hidden text-paragraph hover:text-heading p-2 -ml-2 rounded-lg hover:bg-surface">
             <Menu size={20} />
           </button>
           <div className="relative hidden sm:flex items-center">
@@ -39,8 +44,8 @@ export function Topbar() {
             <Bell size={18} />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger border border-white" />
           </button>
-          
-          <button 
+
+          <button
             onClick={() => setIsModalOpen(true)}
             className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-[0.98]"
           >

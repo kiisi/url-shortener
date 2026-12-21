@@ -1,29 +1,18 @@
-import { NextRequest, NextResponse } from "next/server";
-import { verifyToken } from "./lib/jwt";
+import { NextResponse } from "next/server";
+import { auth } from "./auth";
 
-export function proxy(request: NextRequest) {
-    const token = request.cookies.get("token")?.value;
+export const proxy = auth((request) => {
+    console.log(request.auth);
+    const isAuthenticated = !!request.auth;
 
-    if (!token) {
+    if (!isAuthenticated) {
         return NextResponse.redirect(
-            new URL("/", request.url)
+            new URL("/login", request.url)
         );
-    }
-
-    const payload = verifyToken(token);
-
-    if (!payload) {
-        const response = NextResponse.redirect(
-            new URL("/", request.url)
-        );
-
-        response.cookies.delete("token");
-
-        return response;
     }
 
     return NextResponse.next();
-}
+});
 
 export const config = {
     matcher: [
