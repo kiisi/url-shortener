@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     let link = await prisma.link.findFirst({
         where: {
             originalUrl: result.data.url,
-            userId: user.userId,
+            userId: user.id,
         },
     });
 
@@ -85,9 +85,9 @@ export async function POST(request: Request) {
 
     //  Add Alias implementation
     if (result.data.alias) {
-        link = await createShortLinkWithAlias(result.data.url, result.data.alias, user.userId,);
+        link = await createShortLinkWithAlias(result.data.url, result.data.alias, user.id,);
     } else {
-        link = await createShortLink(result.data.url, user.userId,);
+        link = await createShortLink(result.data.url, user.id,);
     }
 
     return Response.json({
@@ -144,7 +144,7 @@ export async function GET() {
 
         const links = await prisma.link.findMany({
             where: {
-                userId: user.userId,
+                userId: user.id,
             },
             orderBy: {
                 createdAt: "desc",
