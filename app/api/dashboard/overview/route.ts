@@ -34,7 +34,7 @@ export async function GET() {
             )
         }
 
-        const userId = user.userId;
+        const userId = user.id;
 
         const [
             clicksResult,

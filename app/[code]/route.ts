@@ -45,7 +45,7 @@ export async function GET(
 
   const h = await headers();
 
-  const referer = h.get("referer");
+  const referrer = h.get("referrer");
 
   const forwarded = h.get("x-forwarded-for");
   const ip = forwarded?.split(",")[0]?.trim() ?? h.get("x-real-ip") ?? "unknown";
@@ -65,7 +65,7 @@ export async function GET(
         shortCode: link.shortCode,
         linkId: link.id,
         ip,
-        referer,
+        referrer,
         browser: browser.name,
         os: os.name,
         clickedAt: new Date().toISOString(),

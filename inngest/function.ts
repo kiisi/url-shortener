@@ -8,12 +8,12 @@ export const trackClick = inngest.createFunction(
     triggers: { event: EVENTS.CLICK_TRACKED }
   },
   async ({ event, step }) => {
-     const {
+    const {
       linkId,
       clickedAt,
       browser,
       os,
-      referer,
+      referrer,
       ip,
     } = event.data;
 
@@ -24,7 +24,7 @@ export const trackClick = inngest.createFunction(
           clickedAt: new Date(clickedAt),
           browser,
           os,
-          referer,
+          referrer,
           ip,
         },
       });
